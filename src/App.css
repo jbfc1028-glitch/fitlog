@@ -1,3 +1,88 @@
 #root {
   min-height: 100vh;
 }
+
+/* 공통 헤더 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 5%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 로고 */
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: #16a34a;
+}
+
+/* 네비게이션 */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav a {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #6b7280;
+  transition: all 0.2s ease;
+}
+
+.nav a:hover {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+/* 현재 선택된 메뉴 */
+.nav a.active {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+/* 공통 페이지 영역 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.container h1 {
+  margin-bottom: 16px;
+  font-size: 32px;
+}
+
+.container p {
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* 모바일 화면 */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .nav {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .nav a {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 24px 16px;
+  }
+}
