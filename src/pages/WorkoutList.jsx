@@ -1,49 +1,92 @@
+import { useState } from 'react'
 import WorkoutCard from '../components/WorkoutCard'
+import Button from '../components/Button'
+import Loading from '../components/Loading'
+import ErrorState from '../components/ErrorState'
+import EmptyState from '../components/EmptyState'
+import { mockWorkouts } from '../lib/mockWorkouts'
+
+const bodyParts = [
+  '전체', '가슴', '등', '하체', '어깨', '팔', '복근', '기타'
+]
 
 function WorkoutList() {
-  const workouts = [
-    {
-      id: 1,
-      date: '2026-12-28',
-      bodyPart: '가슴',
-      exercise: '벤치프레스',
-      weight: 80,
-      reps: 3,
-      sets: 3
-    },
-    {
-      id: 2,
-      date: '2026-12-27',
-      bodyPart: '등',
-      exercise: '데드리프트',
-      weight: 100,
-      reps: 5,
-      sets: 3
-    },
-    {
-      id: 3,
-      date: '2026-12-26',
-      bodyPart: '하체',
-      exercise: '스쿼트',
-      weight: 90,
-      reps: 8,
-      sets: 4
-    }
-  ]
+  const [selectedPart, setSelectedPart] = useState('전체')
+  const [status, setStatus] = useState('success')
+
+  const filteredWorkouts =
+    selectedPart === '전체'
+      ? mockWorkouts
+      : mockWorkouts.filter(
+          (workout) => workout.bodyPart === selectedPart
+        )
 
   return (
     <div>
       <h1>운동 기록 목록</h1>
       <p>나의 운동 기록을 확인하세요.</p>
 
-      <div className="workout-grid">
-        {workouts.map((workout) => (
-          <WorkoutCard
-            key={workout.id}
-            workout={workout}
-          />
+      <div className="filter-buttons">
+        <Button onClick={() => setStatus('loading')}>
+          로딩 테스트
+        </Button>
+
+        <Button
+          variant="danger"
+          onClick={() => setStatus('error')}
+        >
+          오류 테스트
+        </Button>
+
+        <Button
+          variant="secondary"
+          onClick={() => setStatus('success')}
+        >
+          정상 화면
+        </Button>
+      </div>
+
+      <div className="filter-buttons">
+        {bodyParts.map((part) => (
+          <Button
+            key={part}
+            variant={
+              selectedPart === part ? 'primary' : 'secondary'
+            }
+            onClick={() => setSelectedPart(part)}
+          >
+            {part}
+          </Button>
         ))}
       </div>
+
+      {status === 'loading' ? (
+        <Loading message="운동 기록을 불러오는 중입니다." />
+      ) : status === 'error' ? (
+        <ErrorState
+          message="운동 기록을 불러오지 못했습니다."
+          onRetry={() => setStatus('success')}
+        />
+      ) : (
+        <>
+          <p>총 {filteredWorkouts.length}개의 운동 기록</p>
+
+          {filteredWorkouts.length === 0 ? (
+            <EmptyState
+              message="해당 부위의 운동 기록이 없습니다."
+            />
+          ) : (
+            <div className="workout-grid">
+              {filteredWorkouts.map((workout) => (
+                <WorkoutCard
+                  key={workout.id}
+                  workout={workout}
+                />
+              ))}
+            </div>
+          )}
+        </>
+      )}
     </div>
   )
 }

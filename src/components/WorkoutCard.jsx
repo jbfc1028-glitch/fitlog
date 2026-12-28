@@ -1,7 +1,16 @@
 import { Link } from 'react-router-dom'
 
 function WorkoutCard({ workout }) {
-  const volume = workout.weight * workout.reps * workout.sets
+  const totalVolume = workout.setGroups.reduce(
+    (total, group) =>
+      total + group.weight * group.reps * group.sets,
+    0
+  )
+
+  const totalSets = workout.setGroups.reduce(
+    (total, group) => total + Number(group.sets),
+    0
+  )
 
   return (
     <article className="workout-card">
@@ -12,12 +21,20 @@ function WorkoutCard({ workout }) {
 
       <h2>{workout.exercise}</h2>
 
-      <p>
-        {workout.weight}kg × {workout.reps}회 × {workout.sets}세트
-      </p>
+      <div className="workout-set-list">
+        {workout.setGroups.map((group) => (
+          <p key={group.id}>
+            {group.weight}kg × {group.reps}회 × {group.sets}세트
+          </p>
+        ))}
+      </div>
+
+      <p>총 {totalSets}세트</p>
 
       <div className="workout-card-bottom">
-        <strong>볼륨: {volume.toLocaleString()}kg</strong>
+        <strong>
+          볼륨: {totalVolume.toLocaleString()}kg
+        </strong>
 
         <Link to={`/workouts/${workout.id}`}>
           상세 보기 →
