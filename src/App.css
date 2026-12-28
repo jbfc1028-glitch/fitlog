@@ -86,3 +86,162 @@
     padding: 24px 16px;
   }
 }
+
+/* 공통 버튼 */
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background-color: #16a34a;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 공통 입력창 */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: white;
+  color: #1f2937;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: #16a34a;
+}
+
+.input-error {
+  border-color: #dc2626;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* 운동 기록 폼 */
+.workout-form {
+  max-width: 640px;
+  padding: 28px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.volume-preview {
+  padding: 20px;
+  margin-bottom: 24px;
+  background-color: #f0fdf4;
+  border-radius: 10px;
+}
+
+.volume-preview h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #15803d;
+}
+
+.volume-preview strong {
+  font-size: 28px;
+  color: #16a34a;
+}
+
+/* 운동 기록 카드 */
+.workout-card {
+  padding: 24px;
+  background-color: white;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.workout-card:hover {
+  transform: translateY(-4px);
+}
+
+.workout-card-top,
+.workout-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.body-part {
+  padding: 6px 12px;
+  background-color: #dcfce7;
+  color: #15803d;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.workout-date {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.workout-card h2 {
+  margin: 16px 0 8px;
+  font-size: 22px;
+}
+
+.workout-card-bottom {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+  color: #16a34a;
+}
+
+.workout-card-bottom a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.workout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
