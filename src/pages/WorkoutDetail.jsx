@@ -1,18 +1,89 @@
-import { useParams, Link } from 'react-router-dom'
-import { mockWorkouts } from '../lib/mockWorkouts'
+import { useState, useEffect, useCallback } from 'react'
+import { useParams, Link, useNavigate } from 'react-router-dom'
+import { getWorkout, deleteWorkout } from '../lib/workoutApi'
+import Loading from '../components/Loading'
+import ErrorState from '../components/ErrorState'
+import EmptyState from '../components/EmptyState'
+import Button from '../components/Button'
 
 function WorkoutDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
 
-  const workout = mockWorkouts.find(
-    (item) => String(item.id) === id
-  )
+  const [workout, setWorkout] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
+
+  const fetchWorkout = useCallback(async () => {
+    setLoading(true)
+    setError('')
+
+    try {
+      const data = await getWorkout(id)
+      setWorkout(data)
+    } catch (error) {
+      setError(
+        error.message || '운동 기록을 불러오지 못했습니다.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }, [id])
+
+  useEffect(() => {
+    fetchWorkout()
+  }, [fetchWorkout])
+
+  async function handleDelete() {
+    if (deleting) return
+
+    const confirmed = window.confirm(
+      '정말 이 운동 기록을 삭제하시겠습니까?'
+    )
+
+    if (!confirmed) return
+
+    setDeleting(true)
+    setDeleteError('')
+
+    try {
+      await deleteWorkout(id)
+
+      navigate('/workouts', { replace: true })
+    } catch (error) {
+      setDeleteError(
+        error.message || '운동 기록 삭제에 실패했습니다.'
+      )
+    } finally {
+      setDeleting(false)
+    }
+  }
+
+  if (loading) {
+    return <Loading message="운동 기록을 불러오는 중입니다." />
+  }
+
+  if (error) {
+    return (
+      <ErrorState
+        message={error}
+        onRetry={fetchWorkout}
+      />
+    )
+  }
 
   if (!workout) {
     return (
       <div>
-        <h1>운동 기록을 찾을 수 없습니다.</h1>
-        <Link to="/workouts">목록으로 돌아가기</Link>
+        <EmptyState message="운동 기록을 찾을 수 없습니다." />
+
+        <div className="detail-actions">
+          <Link className="btn btn-secondary" to="/workouts">
+            목록으로 돌아가기
+          </Link>
+        </div>
       </div>
     )
   }
@@ -74,17 +145,36 @@ function WorkoutDetail() {
         <h3>운동 메모</h3>
         <p>{workout.memo || '작성된 메모가 없습니다.'}</p>
 
-        <div className="detail-actions">
-          <Link className="btn btn-secondary" to="/workouts">
-            목록으로
-          </Link>
+        {deleteError && (
+          <p className="error-message">{deleteError}</p>
+        )}
 
-          <Link
-            className="btn btn-primary"
-            to={`/workouts/${workout.id}/edit`}
+        <div className="detail-actions">
+          {!deleting && (
+            <>
+              <Link
+                className="btn btn-secondary"
+                to="/workouts"
+              >
+                목록으로
+              </Link>
+
+              <Link
+                className="btn btn-primary"
+                to={`/workouts/${workout.id}/edit`}
+              >
+                수정하기
+              </Link>
+            </>
+          )}
+
+          <Button
+            variant="danger"
+            onClick={handleDelete}
+            disabled={deleting}
           >
-            수정하기
-          </Link>
+            {deleting ? '삭제 중...' : '삭제하기'}
+          </Button>
         </div>
       </article>
     </div>

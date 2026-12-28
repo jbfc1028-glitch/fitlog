@@ -6,7 +6,11 @@ function Input({
   onChange,
   placeholder,
   error,
-  required = false
+  required = false,
+  min,
+  max,
+  step,
+  disabled = false
 }) {
   return (
     <div className="form-group">
@@ -22,10 +26,18 @@ function Input({
         onChange={onChange}
         placeholder={placeholder}
         required={required}
-        className={error ? 'form-input input-error' : 'form-input'}
+        min={min}
+        max={max}
+        step={step}
+        disabled={disabled}
+        className={
+          error ? 'form-input input-error' : 'form-input'
+        }
       />
 
-      {error && <span className="error-message">{error}</span>}
+      {error && (
+        <span className="error-message">{error}</span>
+      )}
     </div>
   )
 }
