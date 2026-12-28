@@ -9,7 +9,7 @@ function Header({ title, user, onSignOut }) {
       await onSignOut()
       navigate('/login')
     } catch (error) {
-      alert(`로그아웃 실패: ${error.message}`)
+      alert(error.message || '로그아웃에 실패했습니다.')
     }
   }
 
@@ -20,10 +20,16 @@ function Header({ title, user, onSignOut }) {
       </NavLink>
 
       <nav className="nav">
-        <NavLink to="/" end>홈</NavLink>
+        <NavLink to="/" end>
+          홈
+        </NavLink>
 
         {user ? (
           <>
+            <NavLink to="/routine">
+              루틴 운동
+            </NavLink>
+
             <NavLink to="/workouts" end>
               운동 기록
             </NavLink>

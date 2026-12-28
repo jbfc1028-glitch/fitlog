@@ -9,6 +9,7 @@ import WorkoutList from './pages/WorkoutList'
 import WorkoutDetail from './pages/WorkoutDetail'
 import WorkoutCreate from './pages/WorkoutCreate'
 import WorkoutEdit from './pages/WorkoutEdit'
+import WorkoutRoutine from './pages/WorkoutRoutine'
 import Stats from './pages/Stats'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
@@ -19,7 +20,9 @@ function App() {
   const { user, loading, signOut } = useAuth()
 
   if (loading) {
-    return <Loading message="로그인 상태를 확인하는 중입니다." />
+    return (
+      <Loading message="로그인 상태를 확인하는 중입니다." />
+    )
   }
 
   return (
@@ -36,7 +39,11 @@ function App() {
 
           <Route
             path="/login"
-            element={user ? <Navigate to="/" replace /> : <Login />}
+            element={
+              user
+                ? <Navigate to="/" replace />
+                : <Login />
+            }
           />
 
           <Route
@@ -71,6 +78,15 @@ function App() {
             element={
               <ProtectedRoute user={user} loading={loading}>
                 <WorkoutEdit />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/routine"
+            element={
+              <ProtectedRoute user={user} loading={loading}>
+                <WorkoutRoutine />
               </ProtectedRoute>
             }
           />

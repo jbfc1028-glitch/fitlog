@@ -404,3 +404,102 @@
     transform: rotate(360deg);
   }
 }
+
+/* 로그인 및 회원가입 */
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form h1 {
+  text-align: center;
+  color: #16a34a;
+}
+
+.auth-form > p {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.auth-form .btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.auth-form .error-message {
+  color: #dc2626;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.success-message {
+  padding: 12px;
+  background-color: #f0fdf4;
+  color: #15803d;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 16px 0;
+  }
+
+  .auth-form {
+    padding: 24px;
+  }
+}
+
+/* 운동 루틴 페이지 */
+
+.stats-section {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+.routine-set-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.routine-set-inputs .form-group {
+  margin-bottom: 8px;
+}
+
+.workout-card-top + .form-group {
+  margin-top: 20px;
+}
+
+.volume-preview h2 {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+  .routine-set-inputs {
+    gap: 8px;
+  }
+
+  .routine-set-inputs .form-input {
+    padding: 10px 8px;
+  }
+
+  .routine-set-inputs label {
+    font-size: 12px;
+  }
+
+  .workout-card {
+    padding: 16px;
+  }
+}
