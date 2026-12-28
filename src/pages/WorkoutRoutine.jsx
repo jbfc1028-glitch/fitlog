@@ -1,4 +1,6 @@
 
+import { useNavigate } from 'react-router-dom'
+import { createWorkouts } from '../lib/workoutApi'
 import { useState } from 'react'
 import Button from '../components/Button'
 import Input from '../components/Input'
@@ -8,6 +10,9 @@ import {
 } from '../lib/workoutTemplates'
 
 function WorkoutRoutine() {
+  const navigate = useNavigate()
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
   const [selectedParts, setSelectedParts] = useState([])
   const [exercises, setExercises] = useState([])
   const [date, setDate] = useState(() => {
@@ -132,13 +137,108 @@ function WorkoutRoutine() {
       )
     )
   }
+function hasSetInput(group) {
+  return (
+    String(group.weight).trim() !== '' ||
+    String(group.reps).trim() !== '' ||
+    String(group.sets) !== '1'
+  )
+}
 
-  function calculateSets(item) {
-    return item.setGroups.reduce(
-      (total, group) => total + Number(group.sets),
-      0
-    )
+async function handleSave() {
+  if (submitting) return
+
+  setError('')
+
+  if (!date) {
+    setError('운동 날짜를 선택해 주세요.')
+    return
   }
+
+  const forms = []
+
+  for (const item of exercises) {
+    const activeGroups = item.setGroups.filter(hasSetInput)
+
+    if (activeGroups.length === 0) continue
+
+    if (!item.exercise.trim()) {
+      setError('운동 이름을 입력해 주세요.')
+      return
+    }
+
+    for (const group of activeGroups) {
+      const weight = Number(group.weight)
+      const reps = Number(group.reps)
+      const sets = Number(group.sets)
+
+      if (
+        String(group.weight).trim() === '' ||
+        !Number.isFinite(weight) ||
+        weight < 0
+      ) {
+        setError(
+          `${item.exercise}: 무게는 0kg 이상으로 입력해 주세요.`
+        )
+        return
+      }
+
+      if (!Number.isInteger(reps) || reps < 1) {
+        setError(
+          `${item.exercise}: 반복 횟수를 올바르게 입력해 주세요.`
+        )
+        return
+      }
+
+      if (!Number.isInteger(sets) || sets < 1) {
+        setError(
+          `${item.exercise}: 세트 수를 올바르게 입력해 주세요.`
+        )
+        return
+      }
+    }
+
+    forms.push({
+      date,
+      bodyPart: item.bodyPart,
+      exercise: item.exercise,
+      memo: item.memo,
+      setGroups: activeGroups
+    })
+  }
+
+  if (forms.length === 0) {
+    setError('최소 한 종목의 운동 기록을 입력해 주세요.')
+    return
+  }
+
+  const confirmed = window.confirm(
+    `총 ${forms.length}개의 운동 기록을 저장하시겠습니까?`
+  )
+
+  if (!confirmed) return
+
+  setSubmitting(true)
+
+  try {
+    await createWorkouts(forms)
+    navigate('/workouts')
+  } catch (error) {
+    setError(
+      error.message || '운동 기록 저장에 실패했습니다.'
+    )
+  } finally {
+    setSubmitting(false)
+  }
+}
+  function calculateSets(item) {
+    return item.setGroups
+        .filter(hasSetInput)
+        .reduce(
+          (total, group) => total + Number(group.sets),
+          0
+    )
+}
 
   function calculateVolume(item) {
     return item.setGroups.reduce(
@@ -380,6 +480,7 @@ function WorkoutRoutine() {
 
           <h3>선택한 운동 부위</h3>
           <strong>{selectedParts.join(' + ')}</strong>
+          
 
           <h3>총 운동 종목</h3>
           <strong>{exercises.length}개</strong>
@@ -389,6 +490,20 @@ function WorkoutRoutine() {
 
           <h3>총 운동 볼륨</h3>
           <strong>{totalVolume.toLocaleString()} kg</strong>
+          {error && (
+            <p className="error-message" role="alert">
+              {error}
+            </p>
+        )}
+
+        <Button
+          onClick={handleSave}
+          disabled={submitting}
+        >
+          {submitting
+            ? '운동 기록 저장 중...'
+            : '운동 완료 및 저장'}
+        </Button>
         </div>
       )}
     </div>

@@ -93,3 +93,14 @@ export async function deleteWorkout(id) {
 
   if (error) throw error
 }
+
+export async function createWorkouts(forms) {
+  const { data, error } = await supabase
+    .from('workouts')
+    .insert(forms.map(toDatabase))
+    .select()
+
+  if (error) throw error
+
+  return data.map(toWorkout)
+}
