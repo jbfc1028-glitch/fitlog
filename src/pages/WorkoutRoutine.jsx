@@ -2,6 +2,7 @@
 import useRoutines from '../hooks/useRoutines'
 import usePreviousWorkouts from '../hooks/usePreviousWorkouts'
 import PreviousWorkout from '../components/PreviousWorkout'
+import SetChecklist from '../components/SetChecklist'
 import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import {
@@ -37,6 +38,7 @@ function WorkoutRoutine() {
     const [error, setError] = useState('')
     const [selectedParts, setSelectedParts] = useState([])
     const [exercises, setExercises] = useState([])
+    const [completedSets, setCompletedSets] = useState({})
     const [date, setDate] = useState(() => {
         const today = new Date()
 
@@ -64,6 +66,7 @@ function WorkoutRoutine() {
             if (!confirmed) return
         }
 
+        setCompletedSets({})
         setSelectedParts([...routine.bodyParts])
 
         setExercises(
@@ -102,6 +105,7 @@ function WorkoutRoutine() {
 
         setEditingRoutineId(routine.id)
         setRoutineName(routine.name)
+        setCompletedSets({})
         setSelectedParts([...routine.bodyParts])
 
         setExercises(
@@ -164,6 +168,10 @@ function WorkoutRoutine() {
 
             if (!confirmed) return
 
+            exercises
+                .filter(item => item.bodyPart === part)
+                .forEach(item => resetExerciseCompletion(item.id))
+
             setSelectedParts((prev) =>
                 prev.filter((item) => item !== part)
             )
@@ -182,7 +190,11 @@ function WorkoutRoutine() {
     }
 
     function changeExercise(id, field, value) {
-        setExercises((prev) =>
+        if (field === 'exercise') {
+            resetExerciseCompletion(id)
+        }
+
+        setExercises(prev =>
             prev.map((item) =>
                 item.id === id
                     ? { ...item, [field]: value }
@@ -192,9 +204,9 @@ function WorkoutRoutine() {
     }
 
     function removeExercise(id) {
-        setExercises((prev) =>
-            prev.filter((item) => item.id !== id)
-        )
+        resetExerciseCompletion(id)
+
+        setExercises(prev => prev.filter(item => item.id !== id))
     }
 
     function addExercise(part) {
@@ -233,6 +245,8 @@ function WorkoutRoutine() {
             if (!confirmed) return
         }
 
+        resetExerciseCompletion(exerciseId)
+
         setExercises(prev =>
             prev.map(item =>
                 item.id === exerciseId
@@ -252,8 +266,62 @@ function WorkoutRoutine() {
         setError('')
     }
 
+    function resetExerciseCompletion(exerciseId) {
+        const prefix = `${exerciseId}-`
+
+        setCompletedSets(prev =>
+            Object.fromEntries(
+                Object.entries(prev).filter(
+                    ([key]) => !key.startsWith(prefix)
+                )
+            )
+        )
+    }
+
+    function resetGroupCompletion(exerciseId, groupId) {
+        const prefix = `${exerciseId}-${groupId}-`
+
+        setCompletedSets(prev =>
+            Object.fromEntries(
+                Object.entries(prev).filter(
+                    ([key]) => !key.startsWith(prefix)
+                )
+            )
+        )
+    }
+
+    function getCompletedSetCount(exerciseId, group) {
+        const setCount = Number(group.sets)
+
+        if (
+            !Number.isInteger(setCount) ||
+            setCount < 1 ||
+            setCount > 100
+        ) {
+            return 0
+        }
+
+        return Array.from(
+            { length: setCount },
+            (_, index) => index
+        ).filter(index =>
+            completedSets[`${exerciseId}-${group.id}-${index}`]
+        ).length
+    }
+
+    function toggleSetComplete(exerciseId, groupId, setIndex) {
+        const setKey = `${exerciseId}-${groupId}-${setIndex}`
+
+        setCompletedSets(prev => ({
+            ...prev,
+            [setKey]: !prev[setKey]
+        }))
+    }
+
     function changeSet(exerciseId, groupId, field, value) {
-        setExercises((prev) =>
+        resetGroupCompletion(exerciseId, groupId)
+
+        setExercises(prev =>
             prev.map((item) =>
                 item.id === exerciseId
                     ? {
@@ -290,7 +358,9 @@ function WorkoutRoutine() {
     }
 
     function removeSetGroup(exerciseId, groupId) {
-        setExercises((prev) =>
+        resetGroupCompletion(exerciseId, groupId)
+
+        setExercises(prev =>
             prev.map((item) =>
                 item.id === exerciseId &&
                     item.setGroups.length > 1
@@ -378,7 +448,12 @@ function WorkoutRoutine() {
         const forms = []
 
         for (const item of exercises) {
-            const activeGroups = item.setGroups.filter(hasSetInput)
+            const activeGroups = item.setGroups
+                .map(group => ({
+                    ...group,
+                    sets: getCompletedSetCount(item.id, group)
+                }))
+                .filter(group => group.sets > 0)
 
             if (activeGroups.length === 0) continue
 
@@ -428,7 +503,7 @@ function WorkoutRoutine() {
         }
 
         if (forms.length === 0) {
-            setError('최소 한 종목의 운동 기록을 입력해 주세요.')
+            setError('최소 한 세트 이상 운동을 완료해 주세요.')
             return
         }
 
@@ -451,6 +526,25 @@ function WorkoutRoutine() {
             setSubmitting(false)
         }
     }
+    function calculateCompletedSets(item) {
+        return item.setGroups.reduce(
+            (total, group) =>
+                total + getCompletedSetCount(item.id, group),
+            0
+        )
+    }
+
+    function calculateCompletedVolume(item) {
+        return item.setGroups.reduce(
+            (total, group) =>
+                total +
+                Number(group.weight) *
+                Number(group.reps) *
+                getCompletedSetCount(item.id, group),
+            0
+        )
+    }
+
     function calculateSets(item) {
         return item.setGroups
             .filter(hasSetInput)
@@ -480,6 +574,20 @@ function WorkoutRoutine() {
         (total, item) => total + calculateVolume(item),
         0
     )
+
+    const totalCompletedSets = exercises.reduce(
+        (total, item) => total + calculateCompletedSets(item),
+        0
+    )
+
+    const totalCompletedVolume = exercises.reduce(
+        (total, item) => total + calculateCompletedVolume(item),
+        0
+    )
+
+    const workoutProgress = totalSets > 0
+        ? Math.round(totalCompletedSets / totalSets * 100)
+        : 0
 
     return (
         <div>
@@ -726,6 +834,13 @@ function WorkoutRoutine() {
                                                 ).toLocaleString()
                                             } kg
                                         </p>
+
+                                        <SetChecklist
+                                            exerciseId={item.id}
+                                            group={group}
+                                            completedSets={completedSets}
+                                            onToggle={toggleSetComplete}
+                                        />
                                     </div>
                                 ))}
 
@@ -789,11 +904,39 @@ function WorkoutRoutine() {
                     <h3>총 운동 종목</h3>
                     <strong>{exercises.length}개</strong>
 
-                    <h3>총 세트 수</h3>
-                    <strong>{totalSets}세트</strong>
+                    <div className="workout-summary-grid">
+                        <div>
+                            <h3>계획한 세트</h3>
+                            <strong>{totalSets}세트</strong>
+                        </div>
 
-                    <h3>총 운동 볼륨</h3>
-                    <strong>{totalVolume.toLocaleString()} kg</strong>
+                        <div>
+                            <h3>완료한 세트</h3>
+                            <strong>{totalCompletedSets}세트</strong>
+                        </div>
+
+                        <div>
+                            <h3>계획한 볼륨</h3>
+                            <strong>{totalVolume.toLocaleString()} kg</strong>
+                        </div>
+
+                        <div>
+                            <h3>완료한 볼륨</h3>
+                            <strong>{totalCompletedVolume.toLocaleString()} kg</strong>
+                        </div>
+                    </div>
+
+                    <div className="workout-progress">
+                        <h3>오늘의 운동 진행률</h3>
+                        <strong>{workoutProgress}%</strong>
+
+                        <div className="set-progress-track">
+                            <div
+                                className="set-progress-fill"
+                                style={{ width: `${Math.min(100, Math.max(0, workoutProgress))}%` }}
+                            />
+                        </div>
+                    </div>
                     {error && (
                         <p className="error-message" role="alert">
                             {error}

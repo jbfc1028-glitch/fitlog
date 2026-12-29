@@ -588,3 +588,140 @@
     width: 100%;
     margin-top: 8px;
 }
+
+/* 세트 완료 체크 */
+
+.set-checklist {
+    margin-top: 16px;
+    padding: 14px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.set-checklist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.set-checklist-header h4 {
+    font-size: 14px;
+}
+
+.set-checklist-header span {
+    color: #15803d;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.set-progress-track {
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.set-progress-fill {
+    height: 100%;
+    background: #16a34a;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.set-check-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 24px;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.set-check-row.completed {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #15803d;
+}
+
+.set-check-row input {
+    width: 20px;
+    height: 20px;
+    accent-color: #16a34a;
+    cursor: pointer;
+}
+
+.set-complete-message {
+    margin-top: 12px;
+    color: #15803d;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 오늘의 운동 요약 */
+
+.workout-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.workout-summary-grid > div {
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.workout-summary-grid h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #6b7280;
+}
+
+.workout-summary-grid strong {
+    font-size: 20px;
+}
+
+.workout-summary-grid > div:nth-child(even) {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.workout-summary-grid > div:nth-child(even) strong {
+    color: #15803d;
+}
+
+.workout-progress {
+    margin: 20px 0;
+}
+
+.workout-progress .set-progress-track {
+    height: 12px;
+    margin-top: 12px;
+}
+
+.set-input-notice {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+.set-check-row:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.set-check-row input:disabled {
+    cursor: not-allowed;
+}

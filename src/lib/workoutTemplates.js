@@ -27,6 +27,7 @@ export const workoutTemplates = {
 
   하체: [
     '스쿼트',
+    '데드리프트',
     '레그프레스',
     '레그익스텐션',
     '레그컬',
