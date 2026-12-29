@@ -1009,3 +1009,195 @@ body:has(.floating-rest-spacer) {
         padding: 12px;
     }
 }
+
+/* 운동 기록 화면 전환 */
+.workout-view-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.workout-view-buttons .btn {
+    flex: 1;
+}
+
+/* 운동 달력 */
+.workout-calendar {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 20px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.calendar-today-button {
+    display: flex;
+    justify-content: center;
+    margin: 16px 0;
+}
+
+/* 달력 날짜 배치 */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    padding: 10px 0;
+}
+
+.calendar-weekday:first-child {
+    color: #dc2626;
+}
+
+.calendar-weekday:nth-child(7) {
+    color: #2563eb;
+}
+
+.calendar-empty {
+    min-height: 80px;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 80px;
+    padding: 8px 4px;
+    background: #f9fafb;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    color: #374151;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.calendar-day strong {
+    font-size: 16px;
+}
+
+.calendar-day span {
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.calendar-day:hover {
+    background: #e5e7eb;
+}
+
+/* 운동한 날짜 */
+.calendar-day.has-workout {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* 선택한 날짜 */
+.calendar-day.selected {
+    border-color: #16a34a;
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.calendar-day:focus-visible {
+    outline: 2px solid #15803d;
+    outline-offset: 2px;
+}
+
+/* 월별 운동 통계 */
+.calendar-monthly-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.calendar-monthly-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #f0fdf4;
+    border-radius: 12px;
+}
+
+.calendar-monthly-summary span {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.calendar-monthly-summary strong {
+    font-size: 22px;
+    color: #15803d;
+    overflow-wrap: anywhere;
+}
+
+/* 선택한 날짜의 운동 기록 */
+.calendar-selected-workout {
+    margin-top: 24px;
+}
+
+/* 모바일 달력 */
+@media (max-width: 600px) {
+    .workout-calendar {
+        padding: 12px;
+    }
+
+    .calendar-header h2 {
+        font-size: 18px;
+    }
+
+    .calendar-header .btn {
+        padding: 8px 12px;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-day,
+    .calendar-empty {
+        min-height: 58px;
+    }
+
+    .calendar-day {
+        padding: 4px 2px;
+        border-radius: 8px;
+    }
+
+    .calendar-day strong {
+        font-size: 14px;
+    }
+
+    .calendar-day span {
+        font-size: 10px;
+    }
+
+    .calendar-monthly-summary > div {
+        padding: 12px;
+    }
+
+    .calendar-monthly-summary strong {
+        font-size: 18px;
+    }
+}

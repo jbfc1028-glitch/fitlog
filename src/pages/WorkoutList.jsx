@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import DailyWorkoutCard from '../components/DailyWorkoutCard'
+import WorkoutCalendar from '../components/WorkoutCalendar'
 import { groupWorkoutsByDate } from '../lib/workoutUtils'
 import { bodyParts as workoutBodyParts } from '../lib/workoutTemplates'
 import Button from '../components/Button'
@@ -12,6 +13,7 @@ const bodyParts = ['전체', ...workoutBodyParts]
 
 function WorkoutList() {
   const [selectedPart, setSelectedPart] = useState('전체')
+  const [viewMode, setViewMode] = useState('list')
 
   const { workouts, loading, error, refetch } = useWorkouts()
 
@@ -28,6 +30,22 @@ function WorkoutList() {
     <div>
       <h1>운동 기록 목록</h1>
       <p>나의 운동 기록을 확인하세요.</p>
+
+      <div className="workout-view-buttons">
+        <Button
+          variant={viewMode === 'list' ? 'primary' : 'secondary'}
+          onClick={() => setViewMode('list')}
+        >
+          목록 보기
+        </Button>
+
+        <Button
+          variant={viewMode === 'calendar' ? 'primary' : 'secondary'}
+          onClick={() => setViewMode('calendar')}
+        >
+          달력 보기
+        </Button>
+      </div>
 
       <div className="filter-buttons">
         {bodyParts.map((part) => (
@@ -54,7 +72,9 @@ function WorkoutList() {
         <>
           <p>총 {filteredWorkouts.length}개의 운동 기록</p>
 
-          {filteredWorkouts.length === 0 ? (
+          {viewMode === 'calendar' ? (
+            <WorkoutCalendar workouts={filteredWorkouts} />
+          ) : filteredWorkouts.length === 0 ? (
             <EmptyState
               message={
                 selectedPart === '전체'

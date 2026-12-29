@@ -48,3 +48,22 @@ export function calculateDailySummary(workouts) {
         totalVolume
     }
 }
+
+export function calculateMonthlySummary(workouts, year, month) {
+    const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`
+
+    const monthlyWorkouts = workouts.filter(workout =>
+        workout.date.startsWith(`${monthPrefix}-`)
+    )
+
+    const totalDays = new Set(
+        monthlyWorkouts.map(workout => workout.date)
+    ).size
+
+    const summary = calculateDailySummary(monthlyWorkouts)
+
+    return {
+        ...summary,
+        totalDays
+    }
+}
