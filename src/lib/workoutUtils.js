@@ -1,0 +1,50 @@
+export function groupWorkoutsByDate(workouts) {
+    const grouped = {}
+
+    workouts.forEach(workout => {
+        if (!grouped[workout.date]) {
+            grouped[workout.date] = []
+        }
+
+        grouped[workout.date].push(workout)
+    })
+
+    return Object.entries(grouped)
+        .sort(([dateA], [dateB]) =>
+            dateB.localeCompare(dateA)
+        )
+        .map(([date, workouts]) => ({
+            date,
+            workouts
+        }))
+}
+
+export function calculateDailySummary(workouts) {
+    const totalExercises = workouts.length
+
+    const bodyParts = [
+        ...new Set(workouts.map(workout => workout.bodyPart))
+    ]
+
+    const totalSets = workouts.reduce((total, workout) => {
+        return total + workout.setGroups.reduce((sum, group) => {
+            return sum + Number(group.sets)
+        }, 0)
+    }, 0)
+
+    const totalVolume = workouts.reduce((total, workout) => {
+        return total + workout.setGroups.reduce((sum, group) => {
+            return sum
+                + Number(group.weight)
+                * Number(group.reps)
+                * Number(group.sets)
+        }, 0)
+    }, 0)
+
+    return {
+        totalExercises,
+        bodyParts,
+        totalSets,
+        totalVolume
+    }
+}

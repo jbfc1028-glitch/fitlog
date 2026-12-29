@@ -1,11 +1,8 @@
 import { useState } from 'react'
+import { bodyParts } from '../lib/workoutTemplates'
 import Input from './Input'
 import Select from './Select'
 import Button from './Button'
-
-const bodyParts = [
-  '가슴', '등', '하체', '어깨', '팔', '복근', '기타'
-]
 
 function WorkoutForm({
   initialValues = {},

@@ -884,3 +884,128 @@ body:has(.floating-rest-spacer) {
         font-size: 12px;
     }
 }
+
+/* 날짜별 운동 기록 */
+
+.daily-workout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.daily-workout-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.daily-workout-header h2 {
+    font-size: 22px;
+    color: #111827;
+    margin: 0 0 8px;
+}
+
+.daily-workout-header p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.daily-workout-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.daily-workout-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 12px;
+}
+
+.daily-workout-summary span {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.daily-workout-summary strong {
+    font-size: 22px;
+    color: #15803d;
+    overflow-wrap: anywhere;
+}
+
+.daily-workout-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.daily-workout-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #111827;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.daily-workout-item:hover {
+    background: #f0fdf4;
+    border-color: #86efac;
+}
+
+.daily-workout-item span {
+    font-size: 12px;
+    color: #15803d;
+    font-weight: 600;
+}
+
+.daily-workout-item h3 {
+    font-size: 18px;
+    margin: 6px 0;
+}
+
+.daily-workout-item p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 4px 0;
+}
+
+.daily-workout-item .daily-workout-arrow {
+    font-size: 28px;
+    color: #9ca3af;
+}
+
+@media (max-width: 480px) {
+    .daily-workout-card {
+        padding: 16px;
+    }
+
+    .daily-workout-header h2 {
+        font-size: 19px;
+    }
+
+    .daily-workout-summary > div {
+        padding: 12px;
+    }
+
+    .daily-workout-summary strong {
+        font-size: 18px;
+    }
+
+    .daily-workout-item {
+        padding: 12px;
+    }
+}

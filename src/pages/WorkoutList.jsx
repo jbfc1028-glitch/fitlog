@@ -1,15 +1,14 @@
 import { useState } from 'react'
-import WorkoutCard from '../components/WorkoutCard'
+import DailyWorkoutCard from '../components/DailyWorkoutCard'
+import { groupWorkoutsByDate } from '../lib/workoutUtils'
+import { bodyParts as workoutBodyParts } from '../lib/workoutTemplates'
 import Button from '../components/Button'
 import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
 import useWorkouts from '../hooks/useWorkouts'
 
-const bodyParts = [
-  '전체', '가슴', '등', '하체',
-  '어깨', '팔', '복근', '기타'
-]
+const bodyParts = ['전체', ...workoutBodyParts]
 
 function WorkoutList() {
   const [selectedPart, setSelectedPart] = useState('전체')
@@ -20,8 +19,10 @@ function WorkoutList() {
     selectedPart === '전체'
       ? workouts
       : workouts.filter(
-          (workout) => workout.bodyPart === selectedPart
-        )
+        (workout) => workout.bodyPart === selectedPart
+      )
+
+  const groupedWorkouts = groupWorkoutsByDate(filteredWorkouts)
 
   return (
     <div>
@@ -62,11 +63,12 @@ function WorkoutList() {
               }
             />
           ) : (
-            <div className="workout-grid">
-              {filteredWorkouts.map((workout) => (
-                <WorkoutCard
-                  key={workout.id}
-                  workout={workout}
+            <div className="daily-workout-grid">
+              {groupedWorkouts.map(group => (
+                <DailyWorkoutCard
+                  key={group.date}
+                  date={group.date}
+                  workouts={group.workouts}
                 />
               ))}
             </div>
