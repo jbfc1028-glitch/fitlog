@@ -3,6 +3,8 @@ import useRoutines from '../hooks/useRoutines'
 import usePreviousWorkouts from '../hooks/usePreviousWorkouts'
 import PreviousWorkout from '../components/PreviousWorkout'
 import SetChecklist from '../components/SetChecklist'
+import RestTimer from '../components/RestTimer'
+import FloatingRestTimer from '../components/FloatingRestTimer'
 import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import {
@@ -12,7 +14,7 @@ import {
 } from '../lib/routineApi'
 import { useNavigate } from 'react-router-dom'
 import { createWorkouts } from '../lib/workoutApi'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Button from '../components/Button'
 import Input from '../components/Input'
 import {
@@ -39,6 +41,10 @@ function WorkoutRoutine() {
     const [selectedParts, setSelectedParts] = useState([])
     const [exercises, setExercises] = useState([])
     const [completedSets, setCompletedSets] = useState({})
+
+    const [restDuration, setRestDuration] = useState(120)
+    const [restRemaining, setRestRemaining] = useState(120)
+    const [restEndTime, setRestEndTime] = useState(null)
     const [date, setDate] = useState(() => {
         const today = new Date()
 
@@ -54,6 +60,77 @@ function WorkoutRoutine() {
         error: previousError,
         findPreviousWorkout
     } = usePreviousWorkouts(date)
+
+    useEffect(() => {
+        if (restEndTime === null) return
+
+        function updateTimer() {
+            const remaining = Math.max(
+                0,
+                Math.ceil((restEndTime - Date.now()) / 1000)
+            )
+
+            setRestRemaining(remaining)
+
+            if (remaining === 0) {
+                setRestEndTime(null)
+            }
+        }
+
+        updateTimer()
+
+        const interval = setInterval(updateTimer, 250)
+
+        return () => clearInterval(interval)
+    }, [restEndTime])
+
+    function changeRestDuration(seconds) {
+        setRestDuration(seconds)
+        setRestRemaining(seconds)
+        setRestEndTime(null)
+    }
+
+    function startRestTimer(seconds = restDuration) {
+        setRestRemaining(seconds)
+        setRestEndTime(Date.now() + seconds * 1000)
+    }
+
+    function pauseRestTimer() {
+        if (restEndTime === null) return
+
+        const remaining = Math.max(
+            0,
+            Math.ceil((restEndTime - Date.now()) / 1000)
+        )
+
+        setRestRemaining(remaining)
+        setRestEndTime(null)
+    }
+
+    function resumeRestTimer() {
+        startRestTimer(
+            restRemaining > 0 ? restRemaining : restDuration
+        )
+    }
+
+    function resetRestTimer() {
+        setRestEndTime(null)
+        setRestRemaining(restDuration)
+    }
+
+    function addRestTime() {
+        if (restEndTime !== null) {
+            const newEndTime =
+                Math.max(Date.now(), restEndTime) + 30000
+
+            setRestEndTime(newEndTime)
+            setRestRemaining(
+                Math.ceil((newEndTime - Date.now()) / 1000)
+            )
+        } else {
+            setRestRemaining(prev => prev + 30)
+        }
+    }
 
     function loadRoutine(routine) {
         if (submitting || routineSaving || deletingRoutineId) return
@@ -312,10 +389,16 @@ function WorkoutRoutine() {
     function toggleSetComplete(exerciseId, groupId, setIndex) {
         const setKey = `${exerciseId}-${groupId}-${setIndex}`
 
+        const isCompleted = !!completedSets[setKey]
+
         setCompletedSets(prev => ({
             ...prev,
             [setKey]: !prev[setKey]
         }))
+
+        if (!isCompleted) {
+            startRestTimer()
+        }
     }
 
     function changeSet(exerciseId, groupId, field, value) {
@@ -593,6 +676,32 @@ function WorkoutRoutine() {
         <div>
             <h1>오늘의 운동 루틴</h1>
             <p>오늘 운동할 부위를 선택해 주세요.</p>
+
+            <RestTimer
+                duration={restDuration}
+                remaining={restRemaining}
+                running={restEndTime !== null}
+                onChangeDuration={changeRestDuration}
+                onStart={resumeRestTimer}
+                onPause={pauseRestTimer}
+                onReset={resetRestTimer}
+                onAddTime={addRestTime}
+            />
+
+            {selectedParts.length > 0 && (
+                <>
+                    <FloatingRestTimer
+                        remaining={restRemaining}
+                        running={restEndTime !== null}
+                        onStart={resumeRestTimer}
+                        onPause={pauseRestTimer}
+                        onReset={resetRestTimer}
+                        onAddTime={addRestTime}
+                    />
+
+                    <div className="floating-rest-spacer" />
+                </>
+            )}
 
             <section className="saved-routines-section">
                 <h2>나의 저장된 루틴</h2>

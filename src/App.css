@@ -725,3 +725,162 @@
 .set-check-row input:disabled {
     cursor: not-allowed;
 }
+
+/* 휴식 타이머 */
+
+.rest-timer {
+    margin: 24px 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.rest-timer h2 {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.rest-timer-display {
+    text-align: center;
+    padding: 16px 0;
+}
+
+.rest-timer-display strong {
+    font-size: 56px;
+    color: #15803d;
+    font-variant-numeric: tabular-nums;
+}
+
+.rest-timer-display p {
+    margin-top: 8px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.rest-progress-track {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 16px 0;
+}
+
+.rest-progress-fill {
+    height: 100%;
+    background: #16a34a;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.rest-duration-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.rest-timer-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+@media (max-width: 480px) {
+    .rest-timer {
+        padding: 16px;
+    }
+
+    .rest-timer-display strong {
+        font-size: 48px;
+    }
+
+    .rest-timer-actions .btn {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+}
+
+/* 하단 고정 휴식 타이머 */
+
+.floating-rest-timer {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 600px;
+    box-sizing: border-box;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 14px 18px;
+    background: #14532d;
+    color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+
+.floating-rest-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.floating-rest-info span {
+    font-size: 12px;
+    color: #bbf7d0;
+}
+
+.floating-rest-info strong {
+    font-size: 30px;
+    font-variant-numeric: tabular-nums;
+}
+
+.floating-rest-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.floating-rest-actions button {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #166534;
+    color: #ffffff;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.floating-rest-actions button:hover {
+    background: #15803d;
+}
+
+body:has(.floating-rest-spacer) {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 480px) {
+    .floating-rest-timer {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .floating-rest-info strong {
+        font-size: 26px;
+    }
+
+    .floating-rest-actions button {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+}
