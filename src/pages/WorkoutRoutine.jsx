@@ -1,5 +1,7 @@
 
 import useRoutines from '../hooks/useRoutines'
+import usePreviousWorkouts from '../hooks/usePreviousWorkouts'
+import PreviousWorkout from '../components/PreviousWorkout'
 import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import {
@@ -44,6 +46,13 @@ function WorkoutRoutine() {
             String(today.getDate()).padStart(2, '0')
         ].join('-')
     })
+
+    const {
+        loading: previousLoading,
+        error: previousError,
+        findPreviousWorkout
+    } = usePreviousWorkouts(date)
+
     function loadRoutine(routine) {
         if (submitting || routineSaving || deletingRoutineId) return
 
@@ -205,6 +214,42 @@ function WorkoutRoutine() {
         }
 
         setExercises((prev) => [...prev, newExercise])
+    }
+
+    function applyPreviousWorkout(exerciseId, previousWorkout) {
+        if (!previousWorkout || submitting || routineSaving || deletingRoutineId) return
+
+        const target = exercises.find(
+            item => item.id === exerciseId
+        )
+
+        if (!target) return
+
+        if (target.setGroups.some(hasSetInput)) {
+            const confirmed = window.confirm(
+                '현재 입력한 세트 구성을 지난 운동 기록으로 변경하시겠습니까?'
+            )
+
+            if (!confirmed) return
+        }
+
+        setExercises(prev =>
+            prev.map(item =>
+                item.id === exerciseId
+                    ? {
+                        ...item,
+                        setGroups: previousWorkout.setGroups.map(group => ({
+                            id: crypto.randomUUID(),
+                            weight: String(group.weight),
+                            reps: String(group.reps),
+                            sets: String(group.sets)
+                        }))
+                    }
+                    : item
+            )
+        )
+
+        setError('')
     }
 
     function changeSet(exerciseId, groupId, field, value) {
@@ -572,6 +617,31 @@ function WorkoutRoutine() {
                                     }
                                     placeholder="운동 이름"
                                 />
+
+                                {previousLoading ? (
+                                    <p>지난 운동 기록 조회 중...</p>
+                                ) : previousError ? (
+                                    <p className="error-message">
+                                        {previousError}
+                                    </p>
+                                ) : (
+                                    <PreviousWorkout
+                                        workout={findPreviousWorkout(
+                                            item.bodyPart,
+                                            item.exercise
+                                        )}
+                                        onApply={() =>
+                                            applyPreviousWorkout(
+                                                item.id,
+                                                findPreviousWorkout(
+                                                    item.bodyPart,
+                                                    item.exercise
+                                                )
+                                            )
+                                        }
+                                        disabled={submitting || routineSaving || !!deletingRoutineId}
+                                    />
+                                )}
 
                                 {item.setGroups.map((group, index) => (
                                     <div

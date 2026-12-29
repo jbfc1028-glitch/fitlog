@@ -42,6 +42,19 @@ export async function getWorkouts() {
   return data.map(toWorkout)
 }
 
+export async function getPreviousWorkouts(date) {
+  const { data, error } = await supabase
+    .from('workouts')
+    .select('*')
+    .lt('date', date)
+    .order('date', { ascending: false })
+    .order('created_at', { ascending: false })
+
+  if (error) throw error
+
+  return data.map(toWorkout)
+}
+
 // 특정 운동 기록 조회
 export async function getWorkout(id) {
   const { data, error } = await supabase

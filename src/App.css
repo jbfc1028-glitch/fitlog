@@ -562,3 +562,29 @@
 .routine-card-actions .btn {
     width: 100%;
 }
+
+/* 지난 운동 기록 */
+
+.previous-workout {
+    margin: 16px 0;
+    padding: 16px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+}
+
+.previous-workout h3 {
+    color: #15803d;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.previous-workout p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.previous-workout .btn {
+    width: 100%;
+    margin-top: 8px;
+}
