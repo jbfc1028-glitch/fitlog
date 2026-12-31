@@ -1,4 +1,5 @@
 import useWorkouts from '../hooks/useWorkouts'
+import WorkoutProgress from '../components/WorkoutProgress'
 import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
@@ -76,7 +77,7 @@ function Stats() {
   })
 
   return (
-    <div>
+    <div className="stats-page">
       <h1>운동 통계</h1>
       <p>나의 운동 성과를 한눈에 확인하세요.</p>
 
@@ -130,7 +131,7 @@ function Stats() {
           })}
       </section>
 
-      <section className="stats-section">
+            <section className="stats-section">
         <h2>운동별 최고 중량</h2>
 
         {[...bestWeights.entries()]
@@ -142,6 +143,8 @@ function Stats() {
             </div>
           ))}
       </section>
+
+      <WorkoutProgress workouts={workouts} />
     </div>
   )
 }

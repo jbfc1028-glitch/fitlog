@@ -1265,3 +1265,296 @@ body:has(.floating-rest-spacer) {
         font-size: 22px;
     }
 }
+
+/* 운동 성장 분석 */
+.workout-progress-section {
+    margin-top: 32px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.workout-progress-section > h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.progress-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.progress-summary {
+    margin-top: 24px;
+    min-width: 0;
+}
+
+.progress-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.progress-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 12px;
+}
+
+.progress-stat-card span {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.progress-stat-card strong {
+    font-size: 24px;
+    color: #166534;
+    overflow-wrap: anywhere;
+}
+
+.progress-stat-card .growth-positive {
+    color: #16a34a;
+}
+
+.progress-stat-card .growth-negative {
+    color: #dc2626;
+}
+
+.progress-stat-card .growth-neutral {
+    color: #6b7280;
+}
+
+.progress-chart {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    min-width: 0;
+}
+
+.progress-chart h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.progress-chart p {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .workout-progress-section {
+        padding: 16px;
+    }
+
+    .progress-filters {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .progress-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .progress-stat-card {
+        padding: 14px;
+    }
+
+    .progress-stat-card strong {
+        font-size: 20px;
+    }
+
+    .progress-chart {
+        padding: 12px;
+    }
+}
+
+/* 운동 통계 페이지 */
+.stats-page {
+    min-width: 0;
+}
+
+.stats-page > h1 {
+    margin-bottom: 8px;
+}
+
+.stats-page > p {
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+/* 상단 운동 통계 카드 */
+.stats-page .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.stats-page .stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #16a34a;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stats-page .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stats-page .stat-card h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+}
+
+.stats-page .stat-card strong {
+    font-size: 26px;
+    font-weight: 700;
+    color: #166534;
+    overflow-wrap: anywhere;
+}
+
+/* 통계 영역 공통 디자인 */
+.stats-page .stats-section {
+    margin-top: 24px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+}
+
+.stats-page .stats-section h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.stats-page .stats-section > p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+/* 부위별 운동 비율 */
+.stats-page .stat-bar-item {
+    margin-top: 20px;
+}
+
+.stats-page .stat-bar-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.stats-page .stat-bar-label strong {
+    color: #16a34a;
+}
+
+.stats-page .stat-bar-track {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.stats-page .stat-bar-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #22c55e,
+        #16a34a
+    );
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+/* 운동별 최고 중량 */
+.stats-page .record-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.stats-page .record-row:hover {
+    background: #f0fdf4;
+}
+
+.stats-page .record-row span {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.stats-page .record-row strong {
+    color: #16a34a;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* 태블릿 반응형 */
+@media (max-width: 1024px) {
+    .stats-page .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 모바일 반응형 */
+@media (max-width: 600px) {
+    .stats-page .stats-grid {
+        gap: 10px;
+    }
+
+    .stats-page .stat-card {
+        padding: 16px 12px;
+    }
+
+    .stats-page .stat-card strong {
+        font-size: 20px;
+    }
+
+    .stats-page .stat-card h3 {
+        font-size: 13px;
+    }
+
+    .stats-page .stats-section {
+        padding: 16px;
+    }
+
+    .stats-page .record-row {
+        padding: 12px;
+    }
+
+    .stats-page .record-row strong {
+        font-size: 18px;
+    }
+}
