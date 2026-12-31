@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { getWorkouts } from '../lib/workoutApi'
+import { getErrorMessage } from '../lib/errorUtils'
 
 function useWorkouts() {
   const [workouts, setWorkouts] = useState([])
@@ -14,7 +15,7 @@ function useWorkouts() {
       const data = await getWorkouts()
       setWorkouts(data)
     } catch (error) {
-      setError(error.message || '운동 기록을 불러오지 못했습니다.')
+      setError(getErrorMessage(error))
     } finally {
       setLoading(false)
     }

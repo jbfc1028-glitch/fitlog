@@ -5,6 +5,7 @@ import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
 import Button from '../components/Button'
+import { getErrorMessage } from '../lib/errorUtils'
 
 function WorkoutDetail() {
   const { id } = useParams()
@@ -24,9 +25,7 @@ function WorkoutDetail() {
       const data = await getWorkout(id)
       setWorkout(data)
     } catch (error) {
-      setError(
-        error.message || '운동 기록을 불러오지 못했습니다.'
-      )
+      setError(getErrorMessage(error))
     } finally {
       setLoading(false)
     }
@@ -53,9 +52,7 @@ function WorkoutDetail() {
 
       navigate('/workouts', { replace: true })
     } catch (error) {
-      setDeleteError(
-        error.message || '운동 기록 삭제에 실패했습니다.'
-      )
+      setDeleteError(getErrorMessage(error))
     } finally {
       setDeleting(false)
     }
@@ -146,7 +143,10 @@ function WorkoutDetail() {
         <p>{workout.memo || '작성된 메모가 없습니다.'}</p>
 
         {deleteError && (
-          <p className="error-message">{deleteError}</p>
+          <div className="form-error-alert" role="alert">
+            <strong>삭제 실패</strong>
+            <p>{deleteError}</p>
+          </div>
         )}
 
         <div className="detail-actions">

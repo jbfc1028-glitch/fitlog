@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getPreviousWorkouts } from '../lib/workoutApi'
+import { getErrorMessage } from '../lib/errorUtils'
 
 function usePreviousWorkouts(date) {
     const [result, setResult] = useState({
@@ -29,7 +30,7 @@ function usePreviousWorkouts(date) {
                     setResult({
                         date,
                         workouts: [],
-                        error: error.message || '지난 운동 기록을 불러오지 못했습니다.'
+                        error: getErrorMessage(error)
                     })
                 }
             }

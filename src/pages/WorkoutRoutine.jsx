@@ -21,6 +21,7 @@ import {
     bodyParts,
     createWorkoutTemplate
 } from '../lib/workoutTemplates'
+import { getErrorMessage } from '../lib/errorUtils'
 
 function WorkoutRoutine() {
     const {
@@ -34,6 +35,7 @@ function WorkoutRoutine() {
     const [deletingRoutineId, setDeletingRoutineId] = useState(null)
     const [routineSaving, setRoutineSaving] = useState(false)
     const [routineError, setRoutineError] = useState('')
+    const [routineDeleteError, setRoutineDeleteError] = useState('')
     const [routineMessage, setRoutineMessage] = useState('')
     const navigate = useNavigate()
     const [submitting, setSubmitting] = useState(false)
@@ -217,6 +219,7 @@ function WorkoutRoutine() {
         if (!confirmed) return
 
         setDeletingRoutineId(routine.id)
+        setRoutineDeleteError('')
         setRoutineError('')
         setRoutineMessage('')
 
@@ -230,9 +233,7 @@ function WorkoutRoutine() {
 
             await refetchRoutines()
         } catch (error) {
-            window.alert(
-                error.message || '루틴 삭제에 실패했습니다.'
-            )
+            setRoutineDeleteError(getErrorMessage(error))
         } finally {
             setDeletingRoutineId(null)
         }
@@ -510,9 +511,7 @@ function WorkoutRoutine() {
             await refetchRoutines()
 
         } catch (error) {
-            setRoutineError(
-                error.message || '루틴 저장에 실패했습니다.'
-            )
+            setRoutineError(getErrorMessage(error))
         } finally {
             setRoutineSaving(false)
         }
@@ -602,9 +601,7 @@ function WorkoutRoutine() {
             await createWorkouts(forms)
             navigate('/workouts')
         } catch (error) {
-            setError(
-                error.message || '운동 기록 저장에 실패했습니다.'
-            )
+            setError(getErrorMessage(error))
         } finally {
             setSubmitting(false)
         }
@@ -705,6 +702,13 @@ function WorkoutRoutine() {
 
             <section className="saved-routines-section">
                 <h2>나의 저장된 루틴</h2>
+
+                {routineDeleteError && (
+                    <div className="form-error-alert" role="alert">
+                        <strong>루틴 삭제 실패</strong>
+                        <p>{routineDeleteError}</p>
+                    </div>
+                )}
 
                 {routinesLoading ? (
                     <Loading message="루틴을 불러오는 중입니다." />
@@ -1047,9 +1051,10 @@ function WorkoutRoutine() {
                         </div>
                     </div>
                     {error && (
-                        <p className="error-message" role="alert">
-                            {error}
-                        </p>
+                        <div className="form-error-alert" role="alert">
+                            <strong>운동 기록 오류</strong>
+                            <p>{error}</p>
+                        </div>
                     )}
 
                     <Button
@@ -1087,9 +1092,10 @@ function WorkoutRoutine() {
                         />
 
                         {routineError && (
-                            <p className="error-message" role="alert">
-                                {routineError}
-                            </p>
+                            <div className="form-error-alert" role="alert">
+                                <strong>루틴 처리 오류</strong>
+                                <p>{routineError}</p>
+                            </div>
                         )}
 
                         {routineMessage && (

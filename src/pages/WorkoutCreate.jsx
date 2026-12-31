@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import WorkoutForm from '../components/WorkoutForm'
 import { createWorkout } from '../lib/workoutApi'
+import { getErrorMessage } from '../lib/errorUtils'
 
 function WorkoutCreate() {
   const navigate = useNavigate()
@@ -20,9 +21,7 @@ function WorkoutCreate() {
 
       navigate('/workouts')
     } catch (error) {
-      setError(
-        error.message || '운동 기록 저장에 실패했습니다.'
-      )
+      setError(getErrorMessage(error))
     } finally {
       setSubmitting(false)
     }
@@ -33,7 +32,10 @@ function WorkoutCreate() {
       <h1>운동 기록 추가</h1>
 
       {error && (
-        <p className="error-message">{error}</p>
+        <div className="form-error-alert" role="alert">
+          <strong>저장 실패</strong>
+          <p>{error}</p>
+        </div>
       )}
 
       <WorkoutForm

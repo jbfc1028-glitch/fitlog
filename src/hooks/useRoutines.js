@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { getRoutines } from '../lib/routineApi'
+import { getErrorMessage } from '../lib/errorUtils'
 
 function useRoutines() {
   const [routines, setRoutines] = useState([])
@@ -14,9 +15,7 @@ function useRoutines() {
       const data = await getRoutines()
       setRoutines(data)
     } catch (error) {
-      setError(
-        error.message || '루틴을 불러오지 못했습니다.'
-      )
+      setError(getErrorMessage(error))
     } finally {
       setLoading(false)
     }

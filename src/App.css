@@ -2028,3 +2028,27 @@ body:has(.floating-rest-spacer) {
     font-size: 20px;
   }
 }
+
+/* 공통 폼 오류 안내 */
+.form-error-alert {
+  padding: 16px;
+  margin-bottom: 20px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 10px;
+  color: #b91c1c;
+}
+
+.form-error-alert strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.form-error-alert p {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 14px;
+  line-height: 1.6;
+}

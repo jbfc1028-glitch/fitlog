@@ -5,6 +5,7 @@ import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
 import { getWorkout, updateWorkout } from '../lib/workoutApi'
+import { getErrorMessage } from '../lib/errorUtils'
 
 function WorkoutEdit() {
   const { id } = useParams()
@@ -24,9 +25,7 @@ function WorkoutEdit() {
       const data = await getWorkout(id)
       setWorkout(data)
     } catch (error) {
-      setError(
-        error.message || '운동 기록을 불러오지 못했습니다.'
-      )
+      setError(getErrorMessage(error))
     } finally {
       setLoading(false)
     }
@@ -47,9 +46,7 @@ function WorkoutEdit() {
 
       navigate(`/workouts/${id}`)
     } catch (error) {
-      setSubmitError(
-        error.message || '운동 기록 수정에 실패했습니다.'
-      )
+      setSubmitError(getErrorMessage(error))
     } finally {
       setSubmitting(false)
     }
@@ -87,7 +84,10 @@ function WorkoutEdit() {
       <h1>운동 기록 수정</h1>
 
       {submitError && (
-        <p className="error-message">{submitError}</p>
+        <div className="form-error-alert" role="alert">
+          <strong>수정 실패</strong>
+          <p>{submitError}</p>
+        </div>
       )}
 
       <WorkoutForm
