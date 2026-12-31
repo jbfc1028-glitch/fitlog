@@ -60,10 +60,18 @@ export function calculateMonthlySummary(workouts, year, month) {
         monthlyWorkouts.map(workout => workout.date)
     ).size
 
+    const daysInMonth = new Date(year, month + 1, 0).getDate()
+
+    const attendanceRate = Number(
+        ((totalDays / daysInMonth) * 100).toFixed(1)
+    )
+
     const summary = calculateDailySummary(monthlyWorkouts)
 
     return {
         ...summary,
-        totalDays
+        totalDays,
+        daysInMonth,
+        attendanceRate
     }
 }

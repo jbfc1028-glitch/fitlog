@@ -203,6 +203,36 @@ function WorkoutCalendar({ workouts }) {
                         {monthlySummary.totalVolume.toLocaleString()} kg
                     </strong>
                 </div>
+                        </div>
+
+            <div className="calendar-attendance">
+                <div className="calendar-attendance-header">
+                    <h3>월별 운동 출석률</h3>
+                    <strong>
+                        {monthlySummary.attendanceRate}%
+                    </strong>
+                </div>
+
+                <div
+                    className="calendar-attendance-track"
+                    role="progressbar"
+                    aria-label="월별 운동 출석률"
+                    aria-valuenow={monthlySummary.attendanceRate}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                >
+                    <div
+                        className="calendar-attendance-fill"
+                        style={{
+                            width: `${monthlySummary.attendanceRate}%`
+                        }}
+                    />
+                </div>
+
+                <p>
+                    {monthlySummary.daysInMonth}일 중{' '}
+                    {monthlySummary.totalDays}일 운동
+                </p>
             </div>
 
             <div className="calendar-selected-workout">
