@@ -1,8 +1,10 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import Button from './Button'
+import useAuth from '../hooks/useAuth'
 
-function Header({ title, user, onSignOut }) {
+function Header({ title }) {
   const navigate = useNavigate()
+  const { user, signOut: onSignOut } = useAuth()
 
   async function handleSignOut() {
     try {

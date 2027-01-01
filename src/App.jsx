@@ -19,7 +19,7 @@ const Login = lazy(() => import('./pages/Login'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function App() {
-  const { user, loading, signOut } = useAuth()
+  const { user, loading } = useAuth()
 
   if (loading) {
     return (
@@ -29,11 +29,7 @@ function App() {
 
   return (
     <div>
-      <Header
-        title="FitLog"
-        user={user}
-        onSignOut={signOut}
-      />
+      <Header title="FitLog" />
 
       <main className="container">
         <ErrorBoundary>
@@ -43,7 +39,7 @@ function App() {
             }
           >
             <Routes>
-              <Route path="/" element={<Home user={user} />} />
+              <Route path="/" element={<Home />} />
 
               <Route
                 path="/login"
@@ -57,7 +53,7 @@ function App() {
               <Route
                 path="/workouts"
                 element={
-                  <ProtectedRoute user={user} loading={loading}>
+                  <ProtectedRoute>
                     <WorkoutList />
                   </ProtectedRoute>
                 }
@@ -66,7 +62,7 @@ function App() {
               <Route
                 path="/workouts/new"
                 element={
-                  <ProtectedRoute user={user} loading={loading}>
+                  <ProtectedRoute>
                     <WorkoutCreate />
                   </ProtectedRoute>
                 }
@@ -75,7 +71,7 @@ function App() {
               <Route
                 path="/workouts/:id"
                 element={
-                  <ProtectedRoute user={user} loading={loading}>
+                  <ProtectedRoute>
                     <WorkoutDetail />
                   </ProtectedRoute>
                 }
@@ -84,7 +80,7 @@ function App() {
               <Route
                 path="/workouts/:id/edit"
                 element={
-                  <ProtectedRoute user={user} loading={loading}>
+                  <ProtectedRoute>
                     <WorkoutEdit />
                   </ProtectedRoute>
                 }
@@ -93,7 +89,7 @@ function App() {
               <Route
                 path="/routine"
                 element={
-                  <ProtectedRoute user={user} loading={loading}>
+                  <ProtectedRoute>
                     <WorkoutRoutine />
                   </ProtectedRoute>
                 }
@@ -102,7 +98,7 @@ function App() {
               <Route
                 path="/stats"
                 element={
-                  <ProtectedRoute user={user} loading={loading}>
+                  <ProtectedRoute>
                     <Stats />
                   </ProtectedRoute>
                 }
