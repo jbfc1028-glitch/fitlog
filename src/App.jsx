@@ -1,20 +1,22 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import ProtectedRoute from './components/ProtectedRoute'
 import Loading from './components/Loading'
+import ErrorBoundary from './components/ErrorBoundary'
 import useAuth from './hooks/useAuth'
-
 import Home from './pages/Home'
-import WorkoutList from './pages/WorkoutList'
-import WorkoutDetail from './pages/WorkoutDetail'
-import WorkoutCreate from './pages/WorkoutCreate'
-import WorkoutEdit from './pages/WorkoutEdit'
-import WorkoutRoutine from './pages/WorkoutRoutine'
-import Stats from './pages/Stats'
-import Login from './pages/Login'
-import NotFound from './pages/NotFound'
 
 import './App.css'
+
+const WorkoutList = lazy(() => import('./pages/WorkoutList'))
+const WorkoutDetail = lazy(() => import('./pages/WorkoutDetail'))
+const WorkoutCreate = lazy(() => import('./pages/WorkoutCreate'))
+const WorkoutEdit = lazy(() => import('./pages/WorkoutEdit'))
+const WorkoutRoutine = lazy(() => import('./pages/WorkoutRoutine'))
+const Stats = lazy(() => import('./pages/Stats'))
+const Login = lazy(() => import('./pages/Login'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function App() {
   const { user, loading, signOut } = useAuth()
@@ -34,74 +36,82 @@ function App() {
       />
 
       <main className="container">
-        <Routes>
-          <Route path="/" element={<Home user={user} />} />
-
-          <Route
-            path="/login"
-            element={
-              user
-                ? <Navigate to="/" replace />
-                : <Login />
+        <ErrorBoundary>
+          <Suspense
+            fallback={
+              <Loading message="페이지를 불러오는 중입니다." />
             }
-          />
+          >
+            <Routes>
+              <Route path="/" element={<Home user={user} />} />
 
-          <Route
-            path="/workouts"
-            element={
-              <ProtectedRoute user={user} loading={loading}>
-                <WorkoutList />
-              </ProtectedRoute>
-            }
-          />
+              <Route
+                path="/login"
+                element={
+                  user
+                    ? <Navigate to="/" replace />
+                    : <Login />
+                }
+              />
 
-          <Route
-            path="/workouts/new"
-            element={
-              <ProtectedRoute user={user} loading={loading}>
-                <WorkoutCreate />
-              </ProtectedRoute>
-            }
-          />
+              <Route
+                path="/workouts"
+                element={
+                  <ProtectedRoute user={user} loading={loading}>
+                    <WorkoutList />
+                  </ProtectedRoute>
+                }
+              />
 
-          <Route
-            path="/workouts/:id"
-            element={
-              <ProtectedRoute user={user} loading={loading}>
-                <WorkoutDetail />
-              </ProtectedRoute>
-            }
-          />
+              <Route
+                path="/workouts/new"
+                element={
+                  <ProtectedRoute user={user} loading={loading}>
+                    <WorkoutCreate />
+                  </ProtectedRoute>
+                }
+              />
 
-          <Route
-            path="/workouts/:id/edit"
-            element={
-              <ProtectedRoute user={user} loading={loading}>
-                <WorkoutEdit />
-              </ProtectedRoute>
-            }
-          />
+              <Route
+                path="/workouts/:id"
+                element={
+                  <ProtectedRoute user={user} loading={loading}>
+                    <WorkoutDetail />
+                  </ProtectedRoute>
+                }
+              />
 
-          <Route
-            path="/routine"
-            element={
-              <ProtectedRoute user={user} loading={loading}>
-                <WorkoutRoutine />
-              </ProtectedRoute>
-            }
-          />
+              <Route
+                path="/workouts/:id/edit"
+                element={
+                  <ProtectedRoute user={user} loading={loading}>
+                    <WorkoutEdit />
+                  </ProtectedRoute>
+                }
+              />
 
-          <Route
-            path="/stats"
-            element={
-              <ProtectedRoute user={user} loading={loading}>
-                <Stats />
-              </ProtectedRoute>
-            }
-          />
+              <Route
+                path="/routine"
+                element={
+                  <ProtectedRoute user={user} loading={loading}>
+                    <WorkoutRoutine />
+                  </ProtectedRoute>
+                }
+              />
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+              <Route
+                path="/stats"
+                element={
+                  <ProtectedRoute user={user} loading={loading}>
+                    <Stats />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </main>
     </div>
   )
