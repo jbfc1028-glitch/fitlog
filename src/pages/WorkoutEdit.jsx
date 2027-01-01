@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import WorkoutForm from '../components/WorkoutForm'
 import Loading from '../components/Loading'
@@ -16,23 +16,48 @@ function WorkoutEdit() {
   const [error, setError] = useState('')
   const [submitError, setSubmitError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const requestId = useRef(0)
 
   const fetchWorkout = useCallback(async () => {
+    const currentRequest = ++requestId.current
+
     setLoading(true)
     setError('')
 
     try {
       const data = await getWorkout(id)
-      setWorkout(data)
+
+      if (currentRequest === requestId.current) {
+        setWorkout(data)
+      }
     } catch (error) {
-      setError(getErrorMessage(error))
+      if (currentRequest === requestId.current) {
+        setError(getErrorMessage(error))
+      }
     } finally {
-      setLoading(false)
+      if (currentRequest === requestId.current) {
+        setLoading(false)
+      }
     }
   }, [id])
 
   useEffect(() => {
-    fetchWorkout()
+    let cancelled = false
+
+    async function initialize() {
+      await Promise.resolve()
+
+      if (!cancelled) {
+        await fetchWorkout()
+      }
+    }
+
+    initialize()
+
+    return () => {
+      cancelled = true
+      requestId.current += 1
+    }
   }, [fetchWorkout])
 
   async function handleEdit(form) {

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { getWorkout, deleteWorkout } from '../lib/workoutApi'
 import Loading from '../components/Loading'
@@ -16,23 +16,48 @@ function WorkoutDetail() {
   const [error, setError] = useState('')
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState('')
+  const requestId = useRef(0)
 
   const fetchWorkout = useCallback(async () => {
+    const currentRequest = ++requestId.current
+
     setLoading(true)
     setError('')
 
     try {
       const data = await getWorkout(id)
-      setWorkout(data)
+
+      if (currentRequest === requestId.current) {
+        setWorkout(data)
+      }
     } catch (error) {
-      setError(getErrorMessage(error))
+      if (currentRequest === requestId.current) {
+        setError(getErrorMessage(error))
+      }
     } finally {
-      setLoading(false)
+      if (currentRequest === requestId.current) {
+        setLoading(false)
+      }
     }
   }, [id])
 
   useEffect(() => {
-    fetchWorkout()
+    let cancelled = false
+
+    async function initialize() {
+      await Promise.resolve()
+
+      if (!cancelled) {
+        await fetchWorkout()
+      }
+    }
+
+    initialize()
+
+    return () => {
+      cancelled = true
+      requestId.current += 1
+    }
   }, [fetchWorkout])
 
   async function handleDelete() {
