@@ -171,6 +171,9 @@ fitlog/
 │   │   ├── WorkoutCard.jsx
 │   │   ├── WorkoutForm.jsx
 │   │   └── WorkoutProgress.jsx
+│   ├── contexts/
+│   │   ├── AuthContext.js
+│   │   └── AuthProvider.jsx
 │   ├── hooks/
 │   │   ├── useAuth.js
 │   │   ├── usePreviousWorkouts.js
@@ -454,3 +457,40 @@ Supabase를 활용하여 데이터베이스와 사용자 인증을 연결하고,
 단순히 기능을 구현하는 것에서 끝나지 않고 오류 처리, 사용자 경험, 모바일 환경, 성능 개선까지 고려하면서 개발하는 것이 중요하다는 점을 배웠습니다.
 
 앞으로도 실제 사용자의 피드백을 반영하여 지속적으로 발전시키고 싶은 프로젝트입니다.
+
+## 보너스 과제 구현
+
+### 전역 상태 관리
+
+- React Context API를 활용한 전역 인증 상태 관리
+- AuthProvider에서 사용자 정보, 로딩 상태, 로그아웃 함수 관리
+- useAuth 커스텀 훅과 useContext를 통해 공통 인증 정보 사용
+- App, Header, Home, ProtectedRoute에서 인증 상태 공유
+- 불필요한 인증 관련 Props 전달 제거
+
+### 성능 최적화
+
+- useCallback을 활용한 로그아웃 함수 참조 유지
+- useMemo를 활용한 Context value 객체 참조 유지
+- React.lazy와 Suspense를 활용한 페이지 단위 코드 스플리팅
+- 메인 JavaScript 번들 크기 971.02 kB에서 494.85 kB로 약 49.0% 감소
+
+### 사용자 인증
+
+- Supabase Auth 기반 회원가입, 이메일 인증, 로그인 및 로그아웃
+- 새로고침 시 로그인 상태 유지
+- ProtectedRoute를 통한 비로그인 사용자의 페이지 접근 제한
+- RLS 정책을 통한 사용자별 데이터 접근 제한
+
+### Context 적용 후 추가 테스트
+
+| 테스트 항목 | 결과 |
+|---|---|
+| 기본 인증 테스트 | 12/12 통과 |
+| 기존 기능 유지 테스트 | 15/15 통과 |
+| 계정별 데이터 분리 테스트 | 16/16 통과 |
+| 자동화 테스트 | 14/14 통과 |
+| ESLint | 오류 및 경고 0개 |
+| 프로덕션 빌드 | 성공 |
+
+Context 적용 후 로컬 프로덕션 빌드 환경에서 총 43개의 수동 테스트를 진행하여 모두 통과하였다. 기존 서비스 기능과 디자인을 유지하면서 전역 인증 상태 관리 구조를 개선하였다.
