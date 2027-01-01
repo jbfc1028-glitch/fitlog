@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { getErrorMessage } from '../lib/errorUtils'
 import Input from '../components/Input'
 import Button from '../components/Button'
 
@@ -57,7 +58,7 @@ function Login() {
         navigate('/')
       }
     } catch (error) {
-      setError(error.message)
+      setError(getErrorMessage(error))
     } finally {
       setLoading(false)
     }
@@ -98,13 +99,15 @@ function Login() {
         />
 
         {error && (
-          <p className="error-message">{error}</p>
+          <div className="form-error-alert" role="alert">
+            <strong>{isSignUp ? '회원가입 오류' : '로그인 오류'}</strong>
+            <p>{error}</p>
+          </div>
         )}
 
         {message && (
           <p className="success-message">{message}</p>
         )}
-
         <Button type="submit" disabled={loading}>
           {loading
             ? '처리 중...'
