@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import useWorkouts from '../hooks/useWorkouts'
+import useAuth from '../hooks/useAuth'
 import Loading from '../components/Loading'
 import ErrorState from '../components/ErrorState'
 import {
@@ -11,7 +12,8 @@ import { formatDate } from '../lib/calendarUtils'
 import DailyWorkoutCard from '../components/DailyWorkoutCard'
 import EmptyState from '../components/EmptyState'
 
-function Home({ user }) {
+function Home() {
+  const { user } = useAuth()
   if (!user) {
     return <GuestHome />
   }
